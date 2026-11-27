@@ -13,7 +13,7 @@ changelog:
   - "v1.3.0 (2026-07-07): 新增Qcom高通平台刷机包制作流程（target_files.zip + OTA_TOOLS → device_update刷机）"
   - "v1.2.0 (2026-07-07): 新增NFS挂载失效恢复流程（showmount + mount -t nfs），解决服务器重启后挂载失效问题"
   - "v1.1.0 (2026-06-25): 新增X6871-V双链路配置案例，完善复杂链路场景文档"
-  - "v1.0.1 (2026-06-25): 新增X6871-V单链路案例，添加10.204.124.238服务器，补充重要经验教训"
+  - "v1.0.1 (2026-06-25): 新增X6871-V单链路案例，添加xxx.xxx.xxx.238服务器，补充重要经验教训"
   - "v1.0.0: 初始版本"
 metadata:
   requires:
@@ -31,26 +31,26 @@ metadata:
 ## 核心资源
 
 ### 1. OTA测试工具路径
-- **网络路径**: `\\10.205.101.200\OTA\01_resource\5.OTA升级工具\ota_test_refactor`
+- **网络路径**: `\\10.205.101.xxx\OTA\01_resource\5.OTA升级工具\ota_test_refactor`
 - **说明**: 这是OTA升级功能测试所需的核心工具，测试工作依赖此路径下的资源。
 
 ### 2. SSH服务器列表
 可通过SSH免密登录的服务器（root用户）：
-- **10.204.124.80** — 主机名 j1-1-01
-- **10.204.124.90** — 主机名 j1-1-01
-- **10.204.124.112** — 已配置SSH密钥
-- **10.204.124.237** — 主机名 dv-01-71
-- **10.204.124.238** — OTA测试服务器（路径：/home/ota/）
-- **10.204.124.240** — OTA测试服务器（路径：/home/ota/）⚠️ 需专用SSH密钥
+- **xxx.xxx.xxx.** — 主机名 j1-1-0x
+- **xxx.xxx.xxx.** — 主机名 j1-1-0x
+- **xxx.xxx.xxx.** — 已配置SSH密钥
+- **xxx.xxx.xxx.** — 主机名 dv-01-xx
+- **xxx.xxx.xxx.** — OTA测试服务器（路径：/home/ota/）
+- **xxx.xxx.xxx.** — OTA测试服务器（路径：/home/ota/）⚠️ 需专用SSH密钥
 
 **连接命令**:
 ```bash
-ssh root@10.204.124.80
-ssh root@10.204.124.90
-ssh root@10.204.124.112
-ssh root@10.204.124.237
-ssh root@10.204.124.238
-ssh -i ~/.ssh/id_rsa_linux root@10.204.124.240
+ssh root@xxx.xxx.xxx.xx
+ssh root@xxx.xxx.xxx.xx
+ssh root@xxx.xxx.xxx.xx
+ssh root@xxx.xxx.xxx.xx
+ssh root@xxx.xxx.xxx.xx
+ssh -i ~/.ssh/id_rsa_linux root@xxx.xxx.xxx.xxx
 ```
 
 ---
@@ -69,7 +69,7 @@ ssh -i ~/.ssh/id_rsa_linux root@10.204.124.240
 
 2. **检查共享挂载**:
    ```bash
-   ls /mnt/10.205.101.200/
+   ls /mnt/10.205.101.xxx/
    ```
    - 确认已挂载 ota、OTA_Version、OTALog1、OTALog2 等目录
 
@@ -79,23 +79,23 @@ ssh -i ~/.ssh/id_rsa_linux root@10.204.124.240
 
 **Step 1: 查看NFS服务器导出的卷**
 ```bash
-showmount -e 10.205.101.200
+showmount -e 10.205.101.xxx
 ```
 
 **Step 2: 根据卷名挂载**
-挂载格式: `mount -t nfs 10.205.101.200:/volumeX/路径名 /mnt/10.205.101.200/挂载点名`
+挂载格式: `mount -t nfs 10.205.101.xxx:/volumeX/路径名 /mnt/10.205.101.xxx/挂载点名`
 
 **常用挂载命令（一键恢复）**:
 ```bash
-mount -t nfs 10.205.101.200:/volume4/OTA_Version /mnt/10.205.101.200/OTA_Version
-mount -t nfs 10.205.101.200:/volume4/OTA /mnt/10.205.101.200/ota
-mount -t nfs 10.205.101.200:/volume1/OTALOG1 /mnt/10.205.101.200/OTALog1
-mount -t nfs 10.205.101.200:/volume2/OTALOG2 /mnt/10.205.101.200/OTALog2
+mount -t nfs 10.205.101.xxx:/volume4/OTA_Version /mnt/10.205.101.xxx/OTA_Version
+mount -t nfs 10.205.101.xxx:/volume4/OTA /mnt/10.205.101.xxx/ota
+mount -t nfs 10.205.101.xxx:/volume1/OTALOG1 /mnt/10.205.101.xxx/OTALog1
+mount -t nfs 10.205.101.xxx:/volume2/OTALOG2 /mnt/10.205.101.xxx/OTALog2
 ```
 
 **验证挂载**:
 ```bash
-df -h | grep 10.205.101.200
+df -h | grep 10.205.101.xxx
 ```
 
 ## 1.3 部署步骤
@@ -107,7 +107,7 @@ df -h | grep 10.205.101.200
 
 2. **复制工具**:
    ```bash
-   cp -r /mnt/10.205.101.200/ota/01_resource/5.OTA升级工具/ota_test_refactor /home/ota/项目名/
+   cp -r /mnt/10.205.101.xxx/ota/01_resource/5.OTA升级工具/ota_test_refactor /home/ota/项目名/
    ```
 
 3. **重命名Package目录**:
@@ -121,7 +121,7 @@ df -h | grep 10.205.101.200
    - `Origin/`：降级包，仅在刷机不可用时使用，从0开始（使用刷机方式时不需要）
 
 5. **版本包来源**:
-   - 路径：`/mnt/10.205.101.200/OTA_Version/01_外发版本/项目名/`
+   - 路径：`/mnt/10.205.101.xxx/OTA_Version/01_外发版本/项目名/`
    - 按MR版本分类
 
 ## 1.4 升级包放置规则
@@ -187,7 +187,7 @@ df -h | grep 10.205.101.200
 ### 1.6.2 X6871-V单链路案例
 
 #### 链路：MR5(15.1.2.145SP02)->MR8(15.1.2.180SP05)
-- **服务器**：10.204.124.238
+- **服务器**：xxx.xxx.xxx.238
 - **路径**：/home/ota/X6871-V/ota_test_refactor/
 - **起点版本**：Version/0 (X6871-15.1.2.145SP02(OP001PF001AZ))
 - **升级路径**：Tcard/1 (MR5->MR8差分包)
@@ -204,7 +204,7 @@ df -h | grep 10.205.101.200
 ### 1.6.3 X6871-V双链路案例
 
 #### 复杂链路场景：MR7→MR8 + MR6→MR7→MR8→OTATest
-- **服务器**: 10.204.124.237
+- **服务器**: xxx.xxx.xxx.237
 - **路径**: /home/ota/X6871-V/ota_test_refactor/
 - **链路配置**:
   1. **链路1**: MR7 → MR8
@@ -236,8 +236,8 @@ df -h | grep 10.205.101.200
 #### 场景：MR7→MR10（跳升） + MR9→MR10（顺升） + MR8→MR9→MR10→OTATest（连升）
 
 - **服务器**:
-  - 10.204.124.80 — 链路1: MR7→MR10（跳升）
-  - 10.204.124.238 — 链路2+3: MR9→MR10（顺升）+ MR8→MR9→MR10→OTATest（连升）
+  - xxx.xxx.xxx.80 — 链路1: MR7→MR10（跳升）
+  - xxx.xxx.xxx.238 — 链路2+3: MR9→MR10（顺升）+ MR8→MR9→MR10→OTATest（连升）
 
 #### 链路配置
 
@@ -267,7 +267,7 @@ df -h | grep 10.205.101.200
 ### 1.6.5 KN4项目部署案例
 
 #### 场景：MR3→MR6 跳升
-- **服务器**: 10.204.124.240（需SSH密钥 `-i ~/.ssh/id_rsa_linux`）
+- **服务器**: xxx.xxx.xxx.240（需SSH密钥 `-i ~/.ssh/id_rsa_linux`）
 - **路径**: `/home/ota/KN4/ota_test_refactor/`
 - **链路**: MR3→MR6 跳升
 - **起点版本**: Version/0 (KN4-16.2.0.145SP02(OP002PF001AZ))
@@ -285,7 +285,7 @@ df -h | grep 10.205.101.200
 ```
 
 #### 部署步骤
-1. 通过SSH密钥连接：`ssh -i ~/.ssh/id_rsa_linux root@10.204.124.240`
+1. 通过SSH密钥连接：`ssh -i ~/.ssh/id_rsa_linux root@xxx.xxx.xxx.240`
 2. 从X6878项目复制框架工具
 3. 放置MR3刷机包到 Version/0/（解压）
 4. 放置MR6刷机包到 Version/1/（解压）
@@ -300,8 +300,8 @@ df -h | grep 10.205.101.200
 #### 场景：MR2→MR3（顺升）+ MR1→MR2→MR3→OTATest（连升）+ FR→MR3（跳升）
 
 - **服务器**:
-  - 10.204.124.238 — 链路1顺升(MR2→MR3) + 全链路连升(MR1→MR2→MR3→OTATest)
-  - 10.204.124.240（需SSH密钥 `-i ~/.ssh/id_rsa_linux`）— 链路3跳升(FR→MR3)
+  - xxx.xxx.xxx.238 — 链路1顺升(MR2→MR3) + 全链路连升(MR1→MR2→MR3→OTATest)
+  - xxx.xxx.xxx.240（需SSH密钥 `-i ~/.ssh/id_rsa_linux`）— 链路3跳升(FR→MR3)
 - **平台**: MTK MT6789
 - **市场**: Open（构建号前缀 `OP`）
 - **路径**: `/home/ota/CN6c/ota_test_refactor/`
@@ -338,34 +338,34 @@ df -h | grep 10.205.101.200
 ### 测试前准备
 1. **环境检查**：
    ```bash
-   ssh root@10.204.124.112 "df -h /home && ls /mnt/10.205.101.200/"
+   ssh root@xxx.xxx.xxx.112 "df -h /home && ls /mnt/10.205.101.xxx/"
    ```
 
 2. **项目部署**：
    ```bash
    # 创建项目目录
-   ssh root@10.204.124.112 "mkdir -p /home/ota/X6877"
+   ssh root@xxx.xxx.xxx.112 "mkdir -p /home/ota/X6877"
    
    # 复制测试工具
-   ssh root@10.204.124.112 "cp -r /mnt/10.205.101.200/ota/01_resource/5.OTA升级工具/ota_test_refactor /home/ota/X6877/"
+   ssh root@xxx.xxx.xxx.112 "cp -r /mnt/10.205.101.xxx/ota/01_resource/5.OTA升级工具/ota_test_refactor /home/ota/X6877/"
    
    # 重命名Package目录
-   ssh root@10.204.124.112 "mv /home/ota/X6877/ota_test_refactor/Package/X6878 /home/ota/X6877/ota_test_refactor/Package/X6877"
+   ssh root@xxx.xxx.xxx.112 "mv /home/ota/X6877/ota_test_refactor/Package/X6878 /home/ota/X6877/ota_test_refactor/Package/X6877"
    ```
 
 3. **配置升级包结构**：
    ```bash
    # 创建目录结构
-   ssh root@10.204.124.112 "cd /home/ota/X6877/ota_test_refactor/Package/X6877 && mkdir -p Version/0 Version/1 Tcard/1 Tcard/2 Tcard/3 Origin/0"
+   ssh root@xxx.xxx.xxx.112 "cd /home/ota/X6877/ota_test_refactor/Package/X6877 && mkdir -p Version/0 Version/1 Tcard/1 Tcard/2 Tcard/3 Origin/0"
    
    # 放置FR基础版本
-   ssh root@10.204.124.112 "mkdir -p '/home/ota/X6877/ota_test_refactor/Package/X6877/Version/0/X6877-16.2.0.110SP06(OP001PF001AZ)' && unzip -o '/mnt/10.205.101.200/ota_version/01_外发版本/X6877/FR/X6877-16.2.0.110SP06(OP001PF001AZ).zip' -d '/home/ota/X6877/ota_test_refactor/Package/X6877/Version/0/X6877-16.2.0.110SP06(OP001PF001AZ)'"
+   ssh root@xxx.xxx.xxx.112 "mkdir -p '/home/ota/X6877/ota_test_refactor/Package/X6877/Version/0/X6877-16.2.0.110SP06(OP001PF001AZ)' && unzip -o '/mnt/10.205.101.xxx/ota_version/01_外发版本/X6877/FR/X6877-16.2.0.110SP06(OP001PF001AZ).zip' -d '/home/ota/X6877/ota_test_refactor/Package/X6877/Version/0/X6877-16.2.0.110SP06(OP001PF001AZ)'"
    
    # 放置MR1基础版本
-   ssh root@10.204.124.112 "mkdir -p '/home/ota/X6877/ota_test_refactor/Package/X6877/Version/1/X6877-16.2.0.120SP04(OP001PF001AZ)' && unzip -o '/mnt/10.205.101.200/ota_version/01_外发版本/X6877/MR1/X6877-16.2.0.120SP04(OP001PF001AZ).zip' -d '/home/ota/X6877/ota_test_refactor/Package/X6877/Version/1/X6877-16.2.0.120SP04(OP001PF001AZ)'"
+   ssh root@xxx.xxx.xxx.112 "mkdir -p '/home/ota/X6877/ota_test_refactor/Package/X6877/Version/1/X6877-16.2.0.120SP04(OP001PF001AZ)' && unzip -o '/mnt/10.205.101.xxx/ota_version/01_外发版本/X6877/MR1/X6877-16.2.0.120SP04(OP001PF001AZ).zip' -d '/home/ota/X6877/ota_test_refactor/Package/X6877/Version/1/X6877-16.2.0.120SP04(OP001PF001AZ)'"
    
    # 放置FR->MR1差分包
-   ssh root@10.204.124.112 "mkdir -p '/home/ota/X6877/ota_test_refactor/Package/X6877/Tcard/1/X6877-16.2.0.120SP04(OP001PF001AZ)' && cp '/mnt/10.205.101.200/ota_version/01_外发版本/X6877/MR1/X6877-16.2.0.110SP06-OP001PF001AZ-16.2.0.120SP04-OP001PF001AZ-no_stream_20260317114858.zip' '/home/ota/X6877/ota_test_refactor/Package/X6877/Tcard/1/X6877-16.2.0.120SP04(OP001PF001AZ)/'"
+   ssh root@xxx.xxx.xxx.112 "mkdir -p '/home/ota/X6877/ota_test_refactor/Package/X6877/Tcard/1/X6877-16.2.0.120SP04(OP001PF001AZ)' && cp '/mnt/10.205.101.xxx/ota_version/01_外发版本/X6877/MR1/X6877-16.2.0.110SP06-OP001PF001AZ-16.2.0.120SP04-OP001PF001AZ-no_stream_20260317114858.zip' '/home/ota/X6877/ota_test_refactor/Package/X6877/Tcard/1/X6877-16.2.0.120SP04(OP001PF001AZ)/'"
    ```
 
 ### 测试执行流程
@@ -384,13 +384,13 @@ df -h | grep 10.205.101.200
 ### 多服务器协同测试
 ```bash
 # 在.80服务器上部署链路1测试
-ssh root@10.204.124.80 "mkdir -p /home/ota/X6877 && cp -r /mnt/10.205.101.200/ota/01_resource/5.OTA升级工具/ota_test_refactor /home/ota/X6877/"
+ssh root@xxx.xxx.xxx.80 "mkdir -p /home/ota/X6877 && cp -r /mnt/10.205.101.xxx/ota/01_resource/5.OTA升级工具/ota_test_refactor /home/ota/X6877/"
 
 # 在.90服务器上部署全链路测试
-ssh root@10.204.124.90 "mkdir -p /home/ota/X6877 && cp -r /mnt/10.205.101.200/ota/01_resource/5.OTA升级工具/ota_test_refactor /home/ota/X6877/"
+ssh root@xxx.xxx.xxx.90 "mkdir -p /home/ota/X6877 && cp -r /mnt/10.205.101.xxx/ota/01_resource/5.OTA升级工具/ota_test_refactor /home/ota/X6877/"
 
 # 在.112服务器上部署完整环境（示例）
-ssh root@10.204.124.112 "mkdir -p /home/ota/X6877 && cp -r /mnt/10.205.101.200/ota/01_resource/5.OTA升级工具/ota_test_refactor /home/ota/X6877/"
+ssh root@xxx.xxx.xxx.112 "mkdir -p /home/ota/X6877 && cp -r /mnt/10.205.101.xxx/ota/01_resource/5.OTA升级工具/ota_test_refactor /home/ota/X6877/"
 ```
 
 ## 1.8 经验教训（环境配置相关）
@@ -405,21 +405,21 @@ ssh root@10.204.124.112 "mkdir -p /home/ota/X6877 && cp -r /mnt/10.205.101.200/o
 - 每条链路应有明确的起点和终点，Tcard编号按链路顺序递增
 
 ### 1.8.3 240服务器专用SSH密钥
-- 连接命令：`ssh -i ~/.ssh/id_rsa_linux root@10.204.124.240`
+- 连接命令：`ssh -i ~/.ssh/id_rsa_linux root@xxx.xxx.xxx.240`
 - 不使用密钥时会报错：`Permission denied (publickey)`
 - 此服务器用户名就是 `root`，不需要 `ota` 用户
 
 ## 1.9 故障排查
 
 1. **SSH连接失败**:
-   - 检查网络连通性: `ping 10.204.124.112`
+   - 检查网络连通性: `ping xxx.xxx.xxx.112`
    - 确认SSH免密配置: 检查 `~/.ssh/config` 或 `~/.ssh/authorized_keys`
 
 2. **工具路径不可访问 / NFS挂载失效**:
-   - **症状**: `/mnt/10.205.101.200/` 下目录存在但为空
+   - **症状**: `/mnt/10.205.101.xxx/` 下目录存在但为空
    - **原因**: 服务器重启后 NFS 挂载失效
    - **解决**: 见 1.2 NFS挂载失效恢复
-   - 检查权限: `ls -la /mnt/10.205.101.200/`
+   - 检查权限: `ls -la /mnt/10.205.101.xxx/`
 
 3. **空间不足**:
    - 清理旧项目: `rm -rf /home/ota/旧项目名`
@@ -448,7 +448,7 @@ ssh root@10.204.124.112 "mkdir -p /home/ota/X6877 && cp -r /mnt/10.205.101.200/o
 
 ## 2.1 模板路径
 
-- **模板文件存放路径**: `\\10.205.101.200\OTA_Version\05_个人备份\mulin.feng\module_ota_execute_config\`
+- **模板文件存放路径**: `\\10.205.101.xxx\OTA_Version\05_个人备份\mulin.feng\module_ota_execute_config\`
 - **子目录**:
   - `连升+顺升\` — 连升+顺升链路模板（参考X6887项目）
   - `跳升\` — 跳升链路模板（参考X6877项目）
@@ -529,16 +529,16 @@ ssh root@10.204.124.112 "mkdir -p /home/ota/X6877 && cp -r /mnt/10.205.101.200/o
 > ❌ **错误**：所有节点填同一个 base_build，必须根据各节点起始步骤逐一确认
 
 ### 2.5.4 日志路径大小写敏感
-- NFS 共享路径（`/mnt/10.205.101.200/`）严格区分大小写
+- NFS 共享路径（`/mnt/10.205.101.xxx/`）严格区分大小写
 - 正确路径：`OTALog1`、`OTALog2`（不是 `otalog1`、`OTALOG1`）
 - 配置 `result_dir` 前必须：
   ```bash
   # 1. 检查可用日志目录
-  ls /mnt/10.205.101.200/ | grep -i ota
+  ls /mnt/10.205.101.xxx/ | grep -i ota
   # 2. 检查日期子目录是否存在
-  ls /mnt/10.205.101.200/OTALog2/ | grep 2026_07_27
+  ls /mnt/10.205.101.xxx/OTALog2/ | grep 2026_07_27
   # 3. 如果不存在，创建项目子目录
-  mkdir -p /mnt/10.205.101.200/OTALog2/2026_07_27/项目名/链路名
+  mkdir -p /mnt/10.205.101.xxx/OTALog2/2026_07_27/项目名/链路名
   ```
 
 ## 2.6 项目配置案例
@@ -552,7 +552,7 @@ ssh root@10.204.124.112 "mkdir -p /home/ota/X6877 && cp -r /mnt/10.205.101.200/o
     "ota_step_list": "0,1",
     "base_build": "CN5c-16.2.0.140SP10(OP005PF001AZ)",
     "ota_update_mode": "local",
-    "result_dir": "/mnt/10.205.101.200/OTALog2/2026_07_27/CN5c/MR7-MR10"
+    "result_dir": "/mnt/10.205.101.xxx/OTALog2/2026_07_27/CN5c/MR7-MR10"
   },
   "CN5c1": {
     "ota_step_list": "0,1",
@@ -603,7 +603,7 @@ ssh root@10.204.124.112 "mkdir -p /home/ota/X6877 && cp -r /mnt/10.205.101.200/o
     "base_build": "KN4-16.2.0.145SP02(OP002PF001AZ)",
     "ota_update_mode": "local",
     "sn_list": "KN4PR00000000A07,KN4PR00000000A12,KN4PR20000000011,KN4PR20000000018",
-    "result_dir": "/mnt/10.205.101.200/otalog1/2026_07_29/KN4/MR3-MR6"
+    "result_dir": "/mnt/10.205.101.xxx/otalog1/2026_07_29/KN4/MR3-MR6"
   },
   "KN41": {
     "ota_step_list": "0,1",
@@ -630,7 +630,7 @@ ssh root@10.204.124.112 "mkdir -p /home/ota/X6877 && cp -r /mnt/10.205.101.200/o
     "base_build": "CN6c-16.3.0.130SP06(OP002PF001AZ)",
     "ota_update_mode": "local",
     "sn_list": "174362564A000035,174362564A000093,174362564A000094,174362564A000096,CN6CW00000000001,174182563K000099",
-    "result_dir": "/mnt/10.205.101.200/OTALog2/2026_07_31/CN6c/MR2-MR3"
+    "result_dir": "/mnt/10.205.101.xxx/OTALog2/2026_07_31/CN6c/MR2-MR3"
   },
   "CN6c1": {  // 9,4 online（模板X68871）
     "ota_step_list": "1,2",
@@ -649,7 +649,7 @@ ssh root@10.204.124.112 "mkdir -p /home/ota/X6877 && cp -r /mnt/10.205.101.200/o
     "base_build": "CN6c-16.3.0.115SP08(OP005PF001AZ)",
     "ota_update_mode": "local",
     "sn_list": "174182563K000001,174182563K000019",
-    "result_dir": "/mnt/10.205.101.200/OTALog2/2026_07_31/CN6c/MR1-OTATest"
+    "result_dir": "/mnt/10.205.101.xxx/OTALog2/2026_07_31/CN6c/MR1-OTATest"
   }
 }
 ```
@@ -718,7 +718,7 @@ ssh root@10.204.124.112 "mkdir -p /home/ota/X6877 && cp -r /mnt/10.205.101.200/o
 
 ### 3.1.1 工具和环境
 
-- **专用服务器**: 10.204.124.238
+- **专用服务器**: xxx.xxx.xxx.238
 - **工具路径**: `/home/ota/X6878/ota_test_refactor/`
 - **OTA_TOOLS 存放路径**: `/home/ota/X6878/tool/device_update/tools/OTA_TOOLS/`
 - **device_update 命令**: `/home/ota/X6878/ota_test_refactor/tools/device_update/device_update`（V6.1_20251230）
@@ -728,12 +728,12 @@ ssh root@10.204.124.112 "mkdir -p /home/ota/X6877 && cp -r /mnt/10.205.101.200/o
 
 **Step 1: 确认手机连接**
 ```bash
-ssh root@10.204.124.238 'adb devices'
+ssh root@xxx.xxx.xxx.238 'adb devices'
 ```
 找到 SN 号中包含项目名的设备（如 X6878），SN 即为 `-s` 参数的值。
 
 **Step 2: 准备源文件**
-源文件目录需包含两个文件（通常在 `\\10.205.101.200\OTA_Version\03_专项版本\项目名\`）：
+源文件目录需包含两个文件（通常在 `\\10.205.101.xxx\OTA_Version\03_专项版本\项目名\`）：
 - `target_files.zip` — 目标系统镜像包（通常 20GB+）
 - `OTA_TOOLS.zip` — Qcom 平台刷机工具包（约 500MB）
 
@@ -741,17 +741,17 @@ ssh root@10.204.124.238 'adb devices'
 
 **Step 3: 删除旧刷机包**
 ```bash
-ssh root@10.204.124.238 'rm -rf /home/ota/X6878/ota_test_refactor/Package/X6878/Version/0/*'
+ssh root@xxx.xxx.xxx.238 'rm -rf /home/ota/X6878/ota_test_refactor/Package/X6878/Version/0/*'
 ```
 
 **Step 4: 更新 OTA_TOOLS**
 ```bash
-ssh root@10.204.124.238 '
+ssh root@xxx.xxx.xxx.238 '
 # 创建工具目录（如果不存在）
 mkdir -p /home/ota/X6878/tool/device_update/tools/
 
 # 复制新版 OTA_TOOLS.zip
-cp "/mnt/10.205.101.200/OTA_Version/03_专项版本/<项目目录>/OTA_TOOLS.zip" /home/ota/X6878/tool/device_update/tools/
+cp "/mnt/10.205.101.xxx/OTA_Version/03_专项版本/<项目目录>/OTA_TOOLS.zip" /home/ota/X6878/tool/device_update/tools/
 
 # 删除旧版并解压
 cd /home/ota/X6878/tool/device_update/tools/
@@ -759,7 +759,7 @@ rm -rf OTA_TOOLS
 unzip -q OTA_TOOLS.zip -d OTA_TOOLS
 
 # 将解压后的 OTA_TOOLS 复制回网络路径（供其他服务器使用或存档）
-DST="/mnt/10.205.101.200/OTA_Version/03_专项版本/<项目目录>/"
+DST="/mnt/10.205.101.xxx/OTA_Version/03_专项版本/<项目目录>/"
 rm -rf "$DST/OTA_TOOLS"
 cp -r OTA_TOOLS "$DST/"
 echo "已复制解压后的 OTA_TOOLS/ 到网络路径"
@@ -777,16 +777,16 @@ echo "已复制解压后的 OTA_TOOLS/ 到网络路径"
 FOLDER_NAME="X6878-16.2.0.150SP02(OP003PF001AZ)"
 VER_DIR="/home/ota/X6878/ota_test_refactor/Package/X6878/Version/0"
 
-ssh root@10.204.124.238 "
+ssh root@xxx.xxx.xxx.238 "
 mkdir -p '${VER_DIR}/${FOLDER_NAME}'
-cp '/mnt/10.205.101.200/OTA_Version/03_专项版本/<项目目录>/target_files.zip' '${VER_DIR}/${FOLDER_NAME}/target_files.zip'
+cp '/mnt/10.205.101.xxx/OTA_Version/03_专项版本/<项目目录>/target_files.zip' '${VER_DIR}/${FOLDER_NAME}/target_files.zip'
 "
 ```
 > 如果无从得知差分包中的版本号，则默认用 `target_files.zip` 名作为文件夹名。
 
 **Step 6: 执行刷机制作**
 ```bash
-ssh root@10.204.124.238 '
+ssh root@xxx.xxx.xxx.238 '
 /home/ota/X6878/ota_test_refactor/tools/device_update/device_update \
   -icp q \
   -izp "/home/ota/X6878/ota_test_refactor/Package/X6878/Version/0/<版本文件夹>/target_files.zip" \
@@ -816,9 +816,9 @@ ssh root@10.204.124.238 '
 > **重要：** 必须复制**整个版本目录**（包含 `partition_info.json`、`super.img`、`target_files/`、`target_files.zip` 等所有文件），而不是复制目录下的单个文件。目标路径为 `Fastboot/` 下，结果应为 `Fastboot/<版本文件夹名>/`。
 
 ```bash
-ssh root@10.204.124.238 "
+ssh root@xxx.xxx.xxx.238 "
 SRC='/home/ota/X6878/ota_test_refactor/Package/X6878/Version/0/<版本文件夹>/'
-DST='/mnt/10.205.101.200/OTA_Version/03_专项版本/<项目目录>/Fastboot/'
+DST='/mnt/10.205.101.xxx/OTA_Version/03_专项版本/<项目目录>/Fastboot/'
 mkdir -p '$DST'
 cp -r '$SRC' '$DST/'
 "
@@ -839,16 +839,16 @@ Fastboot/<版本文件夹名>/
 
 ```bash
 # 1. 检查手机
-ssh root@10.204.124.238 'adb devices'
+ssh root@xxx.xxx.xxx.238 'adb devices'
 # → X6878Online00F09
 
 # 2. 删除旧刷机包
-ssh root@10.204.124.238 'rm -rf /home/ota/X6878/ota_test_refactor/Package/X6878/Version/0/X6878-17.0.0.012*'
+ssh root@xxx.xxx.xxx.238 'rm -rf /home/ota/X6878/ota_test_refactor/Package/X6878/Version/0/X6878-17.0.0.012*'
 
 # 3. 更新 OTA_TOOLS（含解压后复制回网络路径）
-ssh root@10.204.124.238 '
+ssh root@xxx.xxx.xxx.238 '
 mkdir -p /home/ota/X6878/tool/device_update/tools/
-SRC="/mnt/10.205.101.200/OTA_Version/03_专项版本/X6878-tOS17-3594问题验证"
+SRC="/mnt/10.205.101.xxx/OTA_Version/03_专项版本/X6878-tOS17-3594问题验证"
 cp "$SRC/OTA_TOOLS.zip" /home/ota/X6878/tool/device_update/tools/
 cd /home/ota/X6878/tool/device_update/tools/
 rm -rf OTA_TOOLS
@@ -861,16 +861,16 @@ echo "已复制解压后的 OTA_TOOLS/ 到网络路径"
 '
 
 # 4. 放置 target_files.zip（差分包首版本号: X6878-16.2.0.150SP02(OP003PF001AZ)）
-ssh root@10.204.124.238 '
+ssh root@xxx.xxx.xxx.238 '
 VER_DIR="/home/ota/X6878/ota_test_refactor/Package/X6878/Version/0"
 FOLDER="X6878-16.2.0.150SP02(OP003PF001AZ)"
-SRC="/mnt/10.205.101.200/OTA_Version/03_专项版本/X6878-tOS17-3594问题验证"
+SRC="/mnt/10.205.101.xxx/OTA_Version/03_专项版本/X6878-tOS17-3594问题验证"
 mkdir -p "$VER_DIR/$FOLDER"
 cp "$SRC/target_files.zip" "$VER_DIR/$FOLDER/"
 '
 
 # 5. 执行制作
-ssh root@10.204.124.238 '
+ssh root@xxx.xxx.xxx.238 '
 /home/ota/X6878/ota_test_refactor/tools/device_update/device_update \
   -icp q \
   -izp "/home/ota/X6878/ota_test_refactor/Package/X6878/Version/0/X6878-16.2.0.150SP02(OP003PF001AZ)/target_files.zip" \
@@ -879,15 +879,15 @@ ssh root@10.204.124.238 '
 '
 
 # 6. 复制到网络 Fastboot 目录（复制整个版本目录，而非单个文件）
-ssh root@10.204.124.238 '
+ssh root@xxx.xxx.xxx.238 '
 SRC="/home/ota/X6878/ota_test_refactor/Package/X6878/Version/0/X6878-16.2.0.150SP02(OP003PF001AZ)/"
-DST="/mnt/10.205.101.200/OTA_Version/03_专项版本/X6878-tOS17-3594问题验证/Fastboot/"
+DST="/mnt/10.205.101.xxx/OTA_Version/03_专项版本/X6878-tOS17-3594问题验证/Fastboot/"
 mkdir -p "$DST"
 cp -r "$SRC" "$DST/"
 '
 ```
 
-### 3.1.4 目录结构总览（10.204.124.238）
+### 3.1.4 目录结构总览（xxx.xxx.xxx.238）
 
 ```
 /home/ota/X6878/
@@ -910,26 +910,26 @@ cp -r "$SRC" "$DST/"
 
 ### 3.1.5 完整案例：X6878 MR15 外发版本刷机包制作
 
-> **场景**：为外发版本（`01_外发版本`）制作 Fastboot 刷机包，复制到 `\\10.205.101.200\OTA_Version\01_外发版本\X6878\MR15\Fastboot\`。
+> **场景**：为外发版本（`01_外发版本`）制作 Fastboot 刷机包，复制到 `\\10.205.101.xxx\OTA_Version\01_外发版本\X6878\MR15\Fastboot\`。
 
 **背景**：
 - 源版本目录：`/home/ota/X6878/ota_test_refactor/Package/X6878/Version/0/X6878-16.3.0.140SP11(OP005PF001AZ)/`
-- 目标路径：`/mnt/10.205.101.200/OTA_Version/01_外发版本/X6878/MR15/Fastboot/`
+- 目标路径：`/mnt/10.205.101.xxx/OTA_Version/01_外发版本/X6878/MR15/Fastboot/`
 - 版本文件夹名：`X6878-16.3.0.140SP11(OP005PF001AZ)`
 - 包含文件：`partition_info.json`、`super.img`（12G）、`target_files/`（434条目）、`target_files.zip`（21G）
 - 总计：约 33G
 
 **Step 1: 检查源目录**
 ```bash
-ssh root@10.204.124.238 'ls /home/ota/X6878/ota_test_refactor/Package/X6878/Version/0/X6878-16.3.0.140SP11(OP005PF001AZ)/'
+ssh root@xxx.xxx.xxx.238 'ls /home/ota/X6878/ota_test_refactor/Package/X6878/Version/0/X6878-16.3.0.140SP11(OP005PF001AZ)/'
 # → partition_info.json  super.img  target_files  target_files.zip
 ```
 
 **Step 2: 复制整个版本目录**
 ```bash
-ssh root@10.204.124.238 '
+ssh root@xxx.xxx.xxx.238 '
 SRC="/home/ota/X6878/ota_test_refactor/Package/X6878/Version/0/X6878-16.3.0.140SP11(OP005PF001AZ)/"
-DST="/mnt/10.205.101.200/OTA_Version/01_外发版本/X6878/MR15/Fastboot/"
+DST="/mnt/10.205.101.xxx/OTA_Version/01_外发版本/X6878/MR15/Fastboot/"
 mkdir -p "$DST"
 cp -r "$SRC" "$DST/"
 '
@@ -937,7 +937,7 @@ cp -r "$SRC" "$DST/"
 
 **Step 3: 验证结果**
 ```bash
-ssh root@10.204.124.238 'ls -lh "/mnt/10.205.101.200/OTA_Version/01_外发版本/X6878/MR15/Fastboot/"'
+ssh root@xxx.xxx.xxx.238 'ls -lh "/mnt/10.205.101.xxx/OTA_Version/01_外发版本/X6878/MR15/Fastboot/"'
 ```
 
 **正确结果**：
@@ -967,7 +967,7 @@ Fastboot/
   rm -rf "$项目网络路径/OTA_TOOLS"
   cp -r OTA_TOOLS "$项目网络路径/"
   ```
-- **结果路径**：`/mnt/10.205.101.200/OTA_Version/03_专项版本/<项目目录>/OTA_TOOLS/`
+- **结果路径**：`/mnt/10.205.101.xxx/OTA_Version/03_专项版本/<项目目录>/OTA_TOOLS/`
 
 **device_update -s 参数的正确格式**：
 - `-s` 参数接受**空格分隔**的多个SN号，**不加引号**，放在同一个 `-s` 后面
@@ -979,10 +979,10 @@ Fastboot/
 
 ## 3.2 日志路径记录规则
 
-- **规则**：每次完成OTA测试任务（包括部署、执行测试、结果分析等）后，必须将项目的日志路径追加记录到网络共享文件 `\\10.205.101.200\OTA_Version\05_个人备份\mulin.feng\OTA_log_path.txt` 中
+- **规则**：每次完成OTA测试任务（包括部署、执行测试、结果分析等）后，必须将项目的日志路径追加记录到网络共享文件 `\\10.205.101.xxx\OTA_Version\05_个人备份\mulin.feng\OTA_log_path.txt` 中
 - **格式**：每行一个项目，只记录到项目级别，不包含后面的链路文件夹
-  - ✅ 正确示例：`\\10.205.101.200\otalog1\2026_07_29\KN4`
-  - ❌ 错误示例：`\\10.205.101.200\otalog1\2026_07_29\KN4\MR3-MR6`
+  - ✅ 正确示例：`\\10.205.101.xxx\otalog1\2026_07_29\KN4`
+  - ❌ 错误示例：`\\10.205.101.xxx\otalog1\2026_07_29\KN4\MR3-MR6`
 - **写入方式**：追加写入（不覆盖已有内容），每条记录一行
 - **执行时机**：每次OTA测试任务结束后，作为收尾步骤执行
 - **原因**：方便后续追踪和查阅各项目的日志路径，避免遗漏或忘记路径
@@ -999,7 +999,7 @@ Fastboot/
 
 1. **空间要求**: 确保服务器有足够的存储空间（>=50G）
 2. **权限**: 使用root用户登录，确保有足够的权限创建目录和复制文件
-3. **网络**: 确保服务器可以访问共享存储 `10.205.101.200`
+3. **网络**: 确保服务器可以访问共享存储 `10.205.101.xxx`
 4. **命名规范**: 严格遵循文件夹命名规则，否则测试工具可能无法识别
 5. **版本对应**: 确保Tcard编号与Version版本正确对应
 6. **差分包确认**：确保基础版本升级目标版本的差分包正确
